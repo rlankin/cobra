@@ -3,6 +3,7 @@
 class Tournament < ApplicationRecord # rubocop:disable Metrics/ClassLength,Style/Documentation
   has_many :players, -> { order(:id) }, dependent: :destroy # rubocop:disable Rails/InverseOf
   belongs_to :user
+  has_many :staff, dependent: :destroy
   has_many :stages, -> { order(:number) }, dependent: :destroy # rubocop:disable Rails/InverseOf
   has_many :rounds
   has_many :pairings
@@ -56,6 +57,7 @@ class Tournament < ApplicationRecord # rubocop:disable Metrics/ClassLength,Style
 
   before_create :default_date, unless: :date
   after_create :create_stage
+  after_create :add_organizer
 
   def cut_to!(format, number, random: nil)
     previous_stage = current_stage
@@ -291,6 +293,13 @@ class Tournament < ApplicationRecord # rubocop:disable Metrics/ClassLength,Style
     stages.create(
       number: 1,
       format: single_sided? ? :single_sided_swiss : :swiss
+    )
+  end
+
+  def add_organizer
+    staff.create(
+      user:,
+      role: Staff.roles[:organizer]
     )
   end
 

@@ -609,4 +609,58 @@ describe('V1Api', () => {
 			});
 		});
 	});
+
+	describe('loadStaff', () => {
+		it('fetches a single player from the public API without sideloading identities', async () => {
+			const mockResponse = {
+				data: [
+					{
+						id: '1',
+						type: 'staff',
+						attributes: {
+							role: 'organizer',
+							tournament_id: 42,
+							user_id: 10,
+							nrdb_username: ''
+						}
+					}
+				],
+				included: [
+					{
+						id: '10',
+						type: 'users',
+						attributes: {
+							nrdb_username: 'Evie'
+						}
+					}
+				]
+			};
+			mockFetch.mockResolvedValueOnce(
+				new Response(JSON.stringify(mockResponse), {
+					status: 200,
+					headers: { 'Content-Type': 'application/vnd.api+json' }
+				})
+			);
+
+			const staff = await api.loadStaff(42, mockFetch);
+
+			expect(staff.length).toBe(1);
+			expect(staff[0].nrdb_username).toBe('Evie');
+			const { url, headers } = getFetchCall();
+			const parsed = new URL(url);
+			expect(parsed.pathname).toBe('/api/v1/public/tournaments/42/staff');
+			expect(Object.fromEntries(parsed.searchParams)).toEqual({
+				include: 'user'
+			});
+			expect(headers.Accept).toBe('application/vnd.api+json');
+		});
+
+		it('throws on failure', async () => {
+			mockFetch.mockResolvedValueOnce(
+				new Response(null, { status: 404, statusText: 'Not Found' })
+			);
+
+			await expect(api.loadStaff(42, mockFetch)).rejects.toThrow();
+		});
+	});
 });

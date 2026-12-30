@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_21_171442) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_28_160539) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -257,6 +257,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_171442) do
     t.index ["tournament_id"], name: "index_self_reports_on_tournament_id"
   end
 
+  create_table "staff", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "tournament_id", null: false
+    t.integer "role"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["tournament_id"], name: "index_staff_on_tournament_id"
+    t.index ["user_id"], name: "index_staff_on_user_id"
+  end
+
   create_table "stages", id: :serial, force: :cascade do |t|
     t.datetime "created_at", precision: nil, default: -> { "now()" }, null: false
     t.integer "format", default: 0, null: false
@@ -385,6 +395,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_171442) do
   add_foreign_key "self_reports", "rounds"
   add_foreign_key "self_reports", "stages"
   add_foreign_key "self_reports", "tournaments"
+  add_foreign_key "staff", "tournaments"
+  add_foreign_key "staff", "users"
   add_foreign_key "stages", "tournaments"
   add_foreign_key "standing_rows", "players"
   add_foreign_key "standing_rows", "stages"

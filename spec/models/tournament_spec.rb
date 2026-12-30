@@ -1,7 +1,8 @@
 # frozen_string_literal: true
 
 RSpec.describe Tournament do
-  let(:tournament) { create(:tournament, player_count: 4) }
+  let!(:to_user) { create(:user) }
+  let(:tournament) { create(:tournament, user: to_user, player_count: 4) }
 
   it 'automatically populates slug' do
     sample = create(:tournament, slug: nil)
@@ -18,6 +19,17 @@ RSpec.describe Tournament do
 
   it 'automatically populates date' do
     expect(tournament.date).to eq(Date.current)
+  end
+
+  it 'automatically adds the creator as an organizer' do
+    expect do
+      tournament
+    end.to change(Staff, :count).by(1)
+
+    staff = tournament.staff.last
+
+    expect(staff.user_id).to eq(to_user.id)
+    expect(staff.role).to eq('organizer')
   end
 
   it 'automatically creates stage' do

@@ -1,5 +1,6 @@
 import type { PairingSide } from '#lib/model/Pairing.ts';
 import type { RoundTimer } from '#lib/model/Round.ts';
+import type { StaffRole } from '#lib/model/Staff.ts';
 import type { Tournament } from '#lib/model/Tournament.ts';
 
 // The JSON::API response types common between all entity types.
@@ -214,3 +215,17 @@ export interface SelfReportAttributes {
 }
 
 export type PairingsResponse = ApiResponse<PairingInfo, SelfReportInfo>;
+
+export interface StaffAttributes {
+	role: StaffRole;
+	tournament_id: number;
+	user_id: number;
+}
+
+export interface StaffInfo {
+	id: string;
+	type?: string;
+	attributes: StaffAttributes;
+}
+
+export type StaffResponse = ApiResponse<StaffInfo>;

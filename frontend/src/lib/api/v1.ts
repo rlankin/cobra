@@ -8,6 +8,7 @@ import {
 	type PlayerResponse,
 	type PlayersResponse,
 	type RoundsResponse,
+	type StaffResponse,
 	type StageResponse,
 	type TournamentResponse,
 	type TournamentsResponse,
@@ -19,6 +20,7 @@ import type { SlimPairing } from '#lib/model/Pairing.ts';
 import { Player } from '#lib/model/Player.ts';
 import type { RoundTimer, SlimRound } from '#lib/model/Round.ts';
 import type { SlimSelfReport } from '#lib/model/ScoreReport.ts';
+import type { Staff } from '#lib/model/Staff.ts';
 import type { SlimStage } from '#lib/model/Stage.ts';
 import type { Tournament } from '#lib/model/Tournament.ts';
 import { v1Adapter } from '#lib/model/v1Adapter.ts';
@@ -262,6 +264,15 @@ export class V1Api {
 			pairings: res.data.map((p) => v1Adapter.adaptPairing(p)),
 			selfReports: (res.included ?? []).map((r) => v1Adapter.adaptSelfReport(r))
 		};
+	}
+
+	async loadStaff(tournamentId: number, altFetch = fetch): Promise<Staff[]> {
+		const res = await this.api.getOrThrow<StaffResponse>(
+			`/api/v1/public/tournaments/${tournamentId}/staff?include=user`,
+			{ altFetch, headers: JSON_API_HEADERS }
+		);
+
+		return res.data.map((s) => v1Adapter.adaptStaff(s, res.included));
 	}
 }
 

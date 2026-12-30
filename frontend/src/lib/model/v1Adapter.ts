@@ -5,8 +5,10 @@ import {
 	type PlayerInfo,
 	type RoundInfo,
 	type SelfReportInfo,
+	type StaffInfo,
 	type StageInfo,
-	type TournamentInfo
+	type TournamentInfo,
+	type UserInfo
 } from '#lib/api/v1ApiTypes.ts';
 import type { IdentityName, IdentityNames } from '#lib/model/Identity.ts';
 import { Player } from '#lib/model/Player.ts';
@@ -15,6 +17,7 @@ import type { SlimStage } from '#lib/model/Stage.ts';
 import type { Tournament } from '#lib/model/Tournament.ts';
 import type { SlimPairing } from '#lib/model/Pairing.ts';
 import type { SlimSelfReport } from '#lib/model/ScoreReport.ts';
+import type { Staff } from './Staff';
 
 export class V1Adapter {
 	adaptTournament(t: TournamentInfo): Tournament {
@@ -226,6 +229,23 @@ export class V1Adapter {
 		}
 
 		return player;
+	}
+
+	adaptStaff(p: StaffInfo, users: UserInfo[] = []): Staff {
+		const id = Number.parseInt(p.id, 10);
+		if (Number.isNaN(id)) {
+			throw new Error(`Invalid pairing id: ${p.id}`);
+		}
+
+		return {
+			id: id,
+			role: p.attributes.role,
+			tournament_id: p.attributes.tournament_id,
+			user_id: p.attributes.user_id,
+			nrdb_username:
+				users.find((u) => u.id === String(p.attributes.user_id))?.attributes
+					.nrdb_username ?? ''
+		};
 	}
 }
 
