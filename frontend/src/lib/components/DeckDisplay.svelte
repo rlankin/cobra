@@ -1,18 +1,13 @@
 <script lang="ts">
 	import FontAwesomeIcon from '#lib/components/FontAwesomeIcon.svelte';
 	import Identity from '#lib/components/identity/Identity.svelte';
-	import { Deck, type Card } from '#lib/model/Deck.ts';
+	import { Deck, type Card, type CardSearchOption } from '#lib/model/Deck.ts';
 	import type { Printing } from '#lib/api/v1ApiTypes.ts';
 	import { deckCsv, transformCardLookup } from '#lib/utils/decks.svelte.ts';
 	import { downloadBlob } from '#lib/utils/files.ts';
 	import Svelecte from 'svelecte';
 	import { getCardTypeImage } from '#lib/utils/images.ts';
 	import EditableCard from './EditableCard.svelte';
-
-	interface CardSearchOption {
-		label: string;
-		value: Printing;
-	}
 
 	interface CardDiff {
 		title: string;
