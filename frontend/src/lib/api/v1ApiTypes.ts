@@ -90,9 +90,11 @@ export interface UserFeatures {
 	create_demo_tournaments?: boolean;
 }
 
-export interface CurrentUserResponse {
+export interface UserResponse {
 	data: UserInfo;
 }
+
+export type UsersResponse = ApiResponse<UserInfo>;
 
 export interface IdentityInfo {
 	id: string;

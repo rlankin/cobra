@@ -1,7 +1,6 @@
 import { api as defaultApi, type ApiBase } from '#lib/api/apiBase.ts';
 import {
 	DEFAULT_TIMER,
-	type CurrentUserResponse,
 	type IdentitiesResponse,
 	type IdentityInfo,
 	type PairingsResponse,
@@ -13,7 +12,8 @@ import {
 	type TournamentResponse,
 	type TournamentsResponse,
 	type TournamentTypeInfo,
-	type TournamentTypesResponse
+	type TournamentTypesResponse,
+	type UserResponse
 } from '#lib/api/v1ApiTypes.ts';
 import type { IdentityNames } from '#lib/model/Identity.ts';
 import type { SlimPairing } from '#lib/model/Pairing.ts';
@@ -114,8 +114,8 @@ export class V1Api {
 		return res.data;
 	}
 
-	async loadCurrentUser(altFetch = fetch): Promise<CurrentUserResponse | null> {
-		const res = await this.api.get<CurrentUserResponse>('/api/v1/private/user', {
+	async loadCurrentUser(altFetch = fetch): Promise<UserResponse | null> {
+		const res = await this.api.get<UserResponse>('/api/v1/private/user', {
 			altFetch,
 			headers: JSON_API_HEADERS
 		});
