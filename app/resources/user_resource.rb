@@ -2,7 +2,7 @@
 
 # Public resource for Tournament objects.
 class UserResource < ApplicationResource
-  primary_endpoint '/users', %i[show]
+  primary_endpoint '/users', %i[index show]
 
   attribute :id, :integer
   attribute :nrdb_username, :string

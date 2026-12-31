@@ -25,7 +25,7 @@ Rails.application.routes.draw do
           resources :staff, only: %i[index show]
         end
         resources :tournament_types, only: %i[index show]
-        resources :users, only: %i[show]
+        resources :users, only: %i[index show]
         resources :card_sets, only: %i[index show]
         resources :deckbuilding_restrictions, only: %i[index show]
         resources :formats, only: %i[index show]
