@@ -116,6 +116,18 @@
 	{#if canEdit}
 		<li class="nav-item">
 			<a
+				href={resolve(`tournaments/${tournament.id}/organizer/staff`)}
+				class="nav-link"
+				class:active={(page.route.id as string) ===
+					'/tournaments/[tournamentId]/organizer/staff'}
+			>
+				<FontAwesomeIcon icon="users-gear" /> Staff
+			</a>
+		</li>
+	{/if}
+	{#if canEdit}
+		<li class="nav-item">
+			<a
 				href={resolve(`tournaments/${tournament.id}/organizer/settings`)}
 				class="nav-link"
 				class:active={(page.route.id as string) ===

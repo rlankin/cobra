@@ -33,6 +33,13 @@ const JSON_API_HEADERS = {
 export class V1Api {
 	constructor(private api: ApiBase = defaultApi) {}
 
+	buildUrl(path: string) {
+		if (!path.startsWith('/api/v1')) {
+			path = `/api/v1/${path.replace(/^\//, '')}`;
+		}
+		return this.api.buildUrl(path);
+	}
+
 	tournamentsApiUrl(tournamentTypeId?: string): string {
 		const params = new URLSearchParams({
 			'page[size]': '10',
