@@ -6,16 +6,16 @@
 	import FontAwesomeIcon from '#lib/components/FontAwesomeIcon.svelte';
 	import type { Staff } from '#lib/model/Staff.ts';
 
+	interface UserSearchOption {
+		label: string;
+		value: UserInfo;
+	}
+
 	let { data, params }: PageProps = $props();
 
 	// svelte-ignore state_referenced_locally
 	let staff = $state<Staff[]>(data.staff);
 	let selectedUser = $state<UserInfo | null>(null);
-
-	interface UserSearchOption {
-		label: string;
-		value: UserInfo;
-	}
 
 	export function transformUserLookup(response: UsersResponse): UserSearchOption[] {
 		return response.data.map((u) => {
@@ -77,9 +77,45 @@
 	</div>
 
 	<!-- Staff roles -->
-	<div class="mt-3">
-		{#each staff as s (s.user_id)}
-			<p>{s.nrdb_username}</p>
-		{/each}
-	</div>
+	<table class="table table-striped">
+		<thead>
+			<tr>
+				<th>User</th>
+				<th class="text-center">Organizer</th>
+				<th class="text-center">Administrator</th>
+				<th class="text-center">Assistant</th>
+			</tr>
+		</thead>
+		<tbody>
+			{#each staff as s (s.user_id)}
+				<tr>
+					<td>{s.nrdb_username}</td>
+					<td class="text-center">
+						<input
+							type="radio"
+							bind:group={s.role}
+							value="organizer"
+							checked={s.role === 'organizer'}
+						/>
+					</td>
+					<td class="text-center">
+						<input
+							type="radio"
+							bind:group={s.role}
+							value="administrator"
+							checked={s.role === 'administrator'}
+						/>
+					</td>
+					<td class="text-center">
+						<input
+							type="radio"
+							bind:group={s.role}
+							value="assistant"
+							checked={s.role === 'assistant'}
+						/>
+					</td>
+				</tr>
+			{/each}
+		</tbody>
+	</table>
 </div>
