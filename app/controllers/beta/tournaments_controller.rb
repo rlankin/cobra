@@ -6,7 +6,7 @@ module Beta
 
     before_action :set_tournament, only: %i[
       update destroy open_registration close_registration lock_player_registrations
-      unlock_player_registrations cut id_and_faction_data cut_conversion_rates
+      unlock_player_registrations save_staff cut id_and_faction_data cut_conversion_rates
     ]
     before_action :validate_confirmation_name, only: :destroy
 
@@ -99,6 +99,26 @@ module Beta
       authorize @tournament, :edit?
 
       @tournament.unlock_player_registrations!
+
+      head :ok
+    end
+
+    def save_staff
+      authorize @tournament, :edit? # TODO: Authorize organizers only
+
+      staff = params.require(:staff).map do |s|
+        s.permit(%i[role tournament_id user_id])
+      end
+
+      error = nil
+      ActiveRecord::Base.transaction do
+        @tournament.staff.destroy_all
+        @tournament.staff.create!(staff)
+      rescue ActiveRecord::ActiveRecordError => e
+        error = "Unable to save staff: #{e}"
+      end
+
+      return render json: { error: error }, status: :unprocessable_content if error
 
       head :ok
     end

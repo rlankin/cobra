@@ -94,6 +94,7 @@ Rails.application.routes.draw do
       patch :close_registration, on: :member
       patch :lock_player_registrations, on: :member
       patch :unlock_player_registrations, on: :member
+      patch :save_staff, on: :member
       post :cut, on: :member
       get :id_and_faction_data, on: :member
       get :cut_conversion_rates, on: :member

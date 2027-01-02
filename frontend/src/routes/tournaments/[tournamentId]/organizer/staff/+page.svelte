@@ -5,6 +5,8 @@
 	import type { UserInfo, UsersResponse } from '#lib/api/v1ApiTypes.ts';
 	import FontAwesomeIcon from '#lib/components/FontAwesomeIcon.svelte';
 	import type { Staff } from '#lib/model/Staff.ts';
+	import { betaApi } from '#lib/api/beta.ts';
+	import { globalMessages } from '#lib/utils/GlobalMessageState.svelte.ts';
 
 	interface UserSearchOption {
 		label: string;
@@ -47,6 +49,13 @@
 		} finally {
 			// Deselect the user
 			selectedUser = null;
+		}
+	}
+
+	async function save() {
+		const success = await betaApi.saveStaff(parseInt(params.tournamentId), staff);
+		if (success) {
+			globalMessages.infos = ['Staff saved.'];
 		}
 	}
 </script>
@@ -118,4 +127,9 @@
 			{/each}
 		</tbody>
 	</table>
+	<div>
+		<button type="button" title="Save" class="btn btn-primary float-right" onclick={save}>
+			<FontAwesomeIcon icon="floppy-o" /> Save
+		</button>
+	</div>
 </div>

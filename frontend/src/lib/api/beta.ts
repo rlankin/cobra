@@ -4,6 +4,7 @@ import type { Deck, NrdbDeck } from '#lib/model/Deck.ts';
 import type { NewPairing } from '#lib/model/Pairing.ts';
 import { type Player, playerRequestObject, type PlayersData } from '#lib/model/Player.ts';
 import type { ScoreReport } from '#lib/model/ScoreReport.ts';
+import type { Staff } from '#lib/model/Staff.ts';
 import type { Stats, CutStats } from '#lib/model/Stats.ts';
 import type { Tournament } from '#lib/model/Tournament.ts';
 import { addError, setErrors } from '#lib/utils/GlobalMessageState.svelte.ts';
@@ -326,6 +327,19 @@ export class BetaApi {
 		return this.api.patchAction(`/beta/tournaments/${tournamentId}/rounds/${roundId}`, {
 			weight
 		});
+	}
+
+	async saveStaff(tournamentId: number, staff: Staff[]): Promise<boolean> {
+		const res = await this.api.patch(`/beta/tournaments/${tournamentId}/save_staff`, {
+			staff
+		});
+
+		if (!res.ok) {
+			addError(`Failed to save staff: ${res.error.message}`);
+			return false;
+		}
+
+		return true;
 	}
 }
 
