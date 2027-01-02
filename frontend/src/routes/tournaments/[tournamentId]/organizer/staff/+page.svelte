@@ -52,6 +52,10 @@
 		}
 	}
 
+	function removeStaff(staffMember: Staff) {
+		staff = staff.filter((s) => s.user_id !== staffMember.user_id);
+	}
+
 	async function save() {
 		const success = await betaApi.saveStaff(parseInt(params.tournamentId), staff);
 		if (success) {
@@ -93,13 +97,14 @@
 				<th class="text-center">Organizer</th>
 				<th class="text-center">Administrator</th>
 				<th class="text-center">Assistant</th>
+				<th></th>
 			</tr>
 		</thead>
 		<tbody>
 			{#each staff as s (s.user_id)}
 				<tr>
-					<td>{s.nrdb_username}</td>
-					<td class="text-center">
+					<td class="align-middle">{s.nrdb_username}</td>
+					<td class="text-center align-middle">
 						<input
 							type="radio"
 							bind:group={s.role}
@@ -107,7 +112,7 @@
 							checked={s.role === 'organizer'}
 						/>
 					</td>
-					<td class="text-center">
+					<td class="text-center align-middle">
 						<input
 							type="radio"
 							bind:group={s.role}
@@ -115,13 +120,23 @@
 							checked={s.role === 'administrator'}
 						/>
 					</td>
-					<td class="text-center">
+					<td class="text-center align-middle">
 						<input
 							type="radio"
 							bind:group={s.role}
 							value="assistant"
 							checked={s.role === 'assistant'}
 						/>
+					</td>
+					<td class="text-center align-middle">
+						<button
+							type="button"
+							title="Remove from staff"
+							class="btn btn-danger"
+							onclick={() => removeStaff(s)}
+						>
+							<FontAwesomeIcon icon="trash" />
+						</button>
 					</td>
 				</tr>
 			{/each}
